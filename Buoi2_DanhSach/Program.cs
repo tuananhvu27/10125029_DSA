@@ -369,7 +369,7 @@ class BT_Chuong4
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
         Console.Clear();
-        Bai5();
+        Bai1();
         Console.ReadKey();
 
         Console.Clear();
@@ -384,6 +384,8 @@ class BT_Chuong4
         Bai4();
         Console.ReadKey();
 
-
+        Console.Clear();
+        Bai5();
+        Console.ReadKey();
     }
 }
