@@ -85,6 +85,88 @@ class DSNhanVien
     }
 }
 
+class node
+{
+    public int Data;
+    public node Next;
+
+    public node(int data)
+    {
+        Data = data;
+        Next = null;
+    }
+}
+
+class LinkList
+{
+    public node Head;
+    public node Tail;
+
+    public LinkList()
+    {
+        Head = null;
+        Tail = null;
+    }
+
+    public bool KTnull()
+    {
+        return Head == null ? true : false;
+    }
+
+    public void Them(int x)
+    {
+        if (KTnull())
+        {
+            Head = new node(x);
+            Tail = Head;
+        }
+        else
+        {
+            node n = new node(x);
+            Tail.Next = n;
+            Tail = n;
+        }
+    }
+
+    public int Duyet(int x)
+    {
+        if (KTnull())
+            return 0;
+        
+
+        node P = Head;
+        while (x > 0 && P.Next != null)
+        {
+            P = P.Next;
+            x--;
+        }
+
+        return x == 0 ? P.Data : Tail.Data;
+    }
+
+    public void Xoa(int x)
+    {
+        if (KTnull())
+            return;
+        else if (x == 0)
+            Head = Head.Next;
+        else
+        {
+            node P = Head;
+            while (x > 1 && P.Next != null)
+            {
+                P = P.Next;
+                x--;
+            }
+            if (P.Next == null)
+                return;
+            if (P.Next == Tail)
+                Tail = P;
+            P.Next = P.Next.Next;
+        }
+    }
+}
+
 class BT_Chuong4
 {
     static void Bai1()
@@ -144,8 +226,6 @@ class BT_Chuong4
         a1.HienThi();
     }
 
-
-
     static void Bai3()
     {
         Console.WriteLine("Bài 3:");
@@ -192,12 +272,104 @@ class BT_Chuong4
         Console.WriteLine(c ? "Đường chéo chính tăng":"Đường chéo chính không tăng");
     }
 
+    static void Bai4()
+    {
+        Console.WriteLine("Bài 4:");
+        Console.Write("Nhập n: ");
+        int n = int.Parse(Console.ReadLine());
+        LinkList DSSo = new LinkList();
+        Random rd = new Random();
+        for (int i = 0; i < n; i++)
+            DSSo.Them(rd.Next(1, 10));
+        Console.WriteLine("Danh sach " + n + " so la:");
+        for (int i = 0; i < n; i++)
+            Console.Write(DSSo.Duyet(i) + " ");
+        Console.Write("\nNhập x: ");
+        int x = int.Parse(Console.ReadLine());
+        int min = int.MaxValue;
+        int Bangx = 0;
+        for (int i = 0; i < n; i++)
+        {
+            int j = DSSo.Duyet(i);
+            min = min > j && j > 0 ? j : min;
+            if (x == j)
+            {
+                Bangx++;
+                if (Bangx == 1)
+                {
+                    DSSo.Xoa(i);
+                }
+            }
+        }
+        Console.WriteLine("Co " + Bangx + " so = x");
+        Console.WriteLine("Phan tu duong nho nhat la " + min);
+        Console.WriteLine("Danh sach sau xoa la:");
+        for (int i = 0; i < n-1; i++)
+            Console.Write(DSSo.Duyet(i) + " ");
+    }
+
+    static bool SNT(int n)
+    {
+        if (n < 2) return false;
+
+        for (int i = 2; i <= Math.Sqrt(n); i++)
+        {
+            if (n % i == 0)
+                return false;
+        }
+
+        return true;
+    }
+
+    static void Bai5()
+    {
+        Console.WriteLine("Bài 5:");
+        Console.Write("Nhập n: ");
+        int n = int.Parse(Console.ReadLine());
+        LinkList DSSo = new LinkList();
+        Random rd = new Random();
+        for (int i = 0; i < n; i++)
+            DSSo.Them(rd.Next(-10, 10));
+        Console.WriteLine("Danh sach " + n + " so la:");
+        for (int i = 0; i < n; i++)
+            Console.Write(DSSo.Duyet(i) + " ");
+        Console.Write("\nNhập x: ");
+        int x = int.Parse(Console.ReadLine());
+        int max = int.MinValue;
+        int min = int.MaxValue;
+        int Tong = 0;
+        int SoNT = 0;
+        int SoBangx = 0;
+        int SoDuong = 0;
+        int SoAm = 0;
+        int SoBang0 = 0;
+        for (int i = 0; i < n; i++)
+        {
+            int j = DSSo.Duyet(i);
+            min = min > j && j > 0 ? j : min;
+            max = max < j ? j : max;
+            Tong += j;
+            if (SNT(j))
+                SoNT++;
+            if (j == x)
+                SoBangx++;
+            if (j > 0) SoDuong++;
+            else if (j < 0) SoAm++;
+            else SoBang0++;
+        }
+        Console.WriteLine("So lon nhat la: " + max + " ,So duong nho nhat la: " + min);
+        Console.WriteLine("Tong cac phan tu: " + Tong);
+        Console.WriteLine("Co: "+SoNT+" so nguyen to");
+        Console.WriteLine($"Co {SoAm} so am, {SoDuong} so duong, {SoBang0} so bang 0");
+        Console.WriteLine("Co " + SoBangx + " so bang x");
+    }
+
     static void Main(string[] args)
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
         Console.Clear();
-        Bai1();
+        Bai5();
         Console.ReadKey();
 
         Console.Clear();
@@ -207,5 +379,11 @@ class BT_Chuong4
         Console.Clear();
         Bai3();
         Console.ReadKey();
+
+        Console.Clear();
+        Bai4();
+        Console.ReadKey();
+
+
     }
 }
