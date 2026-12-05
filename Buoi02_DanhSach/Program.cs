@@ -58,7 +58,7 @@ class DSNhanVien
     {
         int T = 0;
         foreach (NhanVien a in DS)
-            T += a.ThucLinh; 
+            T += a.ThucLinh;
         return T;
     }
 
@@ -132,7 +132,7 @@ class LinkList
     {
         if (KTnull())
             return 0;
-        
+
 
         node P = Head;
         while (x > 0 && P.Next != null)
@@ -177,7 +177,7 @@ class BT_Chuong4
         int[] arr = new int[n];
         for (int i = 0; i < n; i++)
         {
-            Console.Write($"Nhập số thứ {i+1}: ");
+            Console.Write($"Nhập số thứ {i + 1}: ");
             arr[i] = int.Parse(Console.ReadLine());
         }
         Console.WriteLine("Mảng đã nhập: ");
@@ -194,8 +194,8 @@ class BT_Chuong4
         {
             Console.Write("Nhập số cần chèn: ");
             int b = int.Parse(Console.ReadLine());
-            for (int i = n-1;i >= a-1;i--)
-                arr[i] = i != a-1 ? arr[i - 1] : b;
+            for (int i = n - 1; i >= a - 1; i--)
+                arr[i] = i != a - 1 ? arr[i - 1] : b;
             Console.WriteLine("Mảng sau chèn: ");
             foreach (int i in arr)
                 Console.Write($"{i} ");
@@ -231,10 +231,10 @@ class BT_Chuong4
         Console.WriteLine("Bài 3:");
         Console.Write("Nhập n: ");
         int n = int.Parse(Console.ReadLine());
-        int[,] MaTran = new int[n,n];
+        int[,] MaTran = new int[n, n];
         Random rd = new Random();
         for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; MaTran[i, j++] = rd.Next(1, 101));
+            for (int j = 0; j < n; MaTran[i, j++] = rd.Next(1, 101)) ;
         int Tong = 0;
         int min = 101;
         for (int i = 0; i < n; i++)
@@ -244,7 +244,7 @@ class BT_Chuong4
                 int a = MaTran[i, j];
                 Console.Write(a + "\t");
                 Tong += a;
-                min = a<min ? a : min;
+                min = a < min ? a : min;
             }
             Console.WriteLine();
         }
@@ -258,9 +258,9 @@ class BT_Chuong4
         bool c = true;
         for (int i = 0; i < n; i++)
         {
-            if (MaTran[i,i] > b)
+            if (MaTran[i, i] > b)
             {
-                b = MaTran[i,i];
+                b = MaTran[i, i];
                 c = true;
             }
             else
@@ -269,7 +269,7 @@ class BT_Chuong4
                 break;
             }
         }
-        Console.WriteLine(c ? "Đường chéo chính tăng":"Đường chéo chính không tăng");
+        Console.WriteLine(c ? "Đường chéo chính tăng" : "Đường chéo chính không tăng");
     }
 
     static void Bai4()
@@ -304,7 +304,7 @@ class BT_Chuong4
         Console.WriteLine("Co " + Bangx + " so = x");
         Console.WriteLine("Phan tu duong nho nhat la " + min);
         Console.WriteLine("Danh sach sau xoa la:");
-        for (int i = 0; i < n-1; i++)
+        for (int i = 0; i < n - 1; i++)
             Console.Write(DSSo.Duyet(i) + " ");
     }
 
@@ -359,7 +359,7 @@ class BT_Chuong4
         }
         Console.WriteLine("So lon nhat la: " + max + " ,So duong nho nhat la: " + min);
         Console.WriteLine("Tong cac phan tu: " + Tong);
-        Console.WriteLine("Co: "+SoNT+" so nguyen to");
+        Console.WriteLine("Co: " + SoNT + " so nguyen to");
         Console.WriteLine($"Co {SoAm} so am, {SoDuong} so duong, {SoBang0} so bang 0");
         Console.WriteLine("Co " + SoBangx + " so bang x");
     }
@@ -389,3 +389,4 @@ class BT_Chuong4
         Console.ReadKey();
     }
 }
+
