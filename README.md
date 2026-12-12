@@ -11,4 +11,4 @@
 | 04   | Cây            | Buoi04_Cay         | Đã nộp     |
 | 05   | Sắp xếp        | Buoi05_SapXep      | Đã nộp     |
 | 06   | Tìm kiếm       | Buoi06_TimKiem     | Đã nộp     |
-| BTL  | Bài tập lớn    | BaiTapLon          | Đã nộp     |
+| BTL  | Bài tập lớn    | BaiTapLon          | Chưa nộp   |
